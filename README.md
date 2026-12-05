@@ -25,6 +25,21 @@ No API key needed: Textile RFQ works keyless — the agent signs a short
 EIP-712 `TakerControl` proof that it controls the taker wallet. Quotes are firm
 for 60 seconds and all-or-nothing.
 
+## Tests
+
+```bash
+npm test   # 8 offline tests, no keys / funds / network needed
+```
+
+Covers the payment and agent flow end to end as far as offline allows:
+chain + token config, the site-issued attribution code, the attribution tag
+round-trip (`toDataSuffix` → `fromDataSuffix`), the Textile TakerControl
+EIP-712 proof (signature recovers to the taker wallet), and the CLI
+(usage, `genkey`, payout failing before any network call without `--to`).
+The live Textile preview / quote / onchain payout paths need the API and a
+funded wallet, so they are verified manually — preview worked 21 Nov 2026
+(USDT→cNGN $2 and USDT→wBRL $2 on Celo mainnet).
+
 ## Setup
 
 ```bash
